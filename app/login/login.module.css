@@ -1,0 +1,331 @@
+.page {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  background:
+    radial-gradient(900px 500px at 50% 0%, #161922 0%, transparent 60%),
+    #05060a;
+  color: #e8eaef;
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+}
+
+.scene {
+  --glow: #5ad7ff;
+  --beam: 80, 200, 255;
+  --btn: #3ec4ff;
+  --ink: #04141c;
+  position: relative;
+  width: min(1120px, 100%);
+  height: min(680px, calc(100svh - 56px));
+  overflow: hidden;
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #07080d;
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.beam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 6;
+  mix-blend-mode: screen;
+  transition: opacity 0.6s ease;
+}
+.on .beam {
+  opacity: 1;
+  animation: flicker 0.5s steps(1) 1;
+}
+@keyframes flicker {
+  0% { opacity: 0.2; }
+  20% { opacity: 0.9; }
+  35% { opacity: 0.1; }
+  55% { opacity: 1; }
+  70% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.lamp {
+  position: absolute;
+  left: 2%;
+  bottom: 2%;
+  height: 92%;
+  aspect-ratio: 460 / 600;
+  z-index: 3;
+}
+.lampSvg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45));
+}
+.on .bulb {
+  filter: drop-shadow(0 0 6px #fff) drop-shadow(0 0 14px var(--glow)) drop-shadow(0 0 28px var(--glow));
+}
+
+.cord {
+  position: absolute;
+  width: 36px;
+  margin-left: -18px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: grab;
+  touch-action: none;
+  z-index: 4;
+}
+.cordDrag {
+  cursor: grabbing;
+}
+.hint {
+  position: absolute;
+  margin: 0;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(12, 12, 16, 0.82);
+  color: #d5d7de;
+  font-size: 13px;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.swatches {
+  position: absolute;
+  top: 22px;
+  right: 22px;
+  z-index: 7;
+  display: flex;
+  gap: 8px;
+}
+.swatches button {
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+.swatchOn {
+  border-color: #fff !important;
+}
+
+.card {
+  position: absolute;
+  right: 36px;
+  top: 50%;
+  transform: translateY(-46%) translateY(16px);
+  width: min(380px, calc(100% - 64px));
+  z-index: 4;
+  padding: 28px 26px 22px;
+  border-radius: 18px;
+  background: rgba(16, 18, 26, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 30px 80px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(16px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.55s ease 0.15s, transform 0.55s ease 0.15s, visibility 0.55s;
+}
+.on .card {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(-50%);
+  background:
+    linear-gradient(100deg, rgba(var(--beam), 0.28) 0%, rgba(var(--beam), 0.08) 42%, rgba(16, 18, 26, 0.9) 70%),
+    rgba(12, 14, 20, 0.9);
+  border-color: rgba(var(--beam), 0.45);
+  box-shadow:
+    -28px 0 36px rgba(var(--beam), 0.16),
+    0 24px 70px rgba(0, 0, 0, 0.5),
+    inset 10px 0 22px rgba(var(--beam), 0.16);
+}
+.card h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+.sub {
+  margin: 6px 0 18px;
+  color: #9aa0ae;
+  font-size: 13px;
+}
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.tabs button {
+  height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #b7bdc9;
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+}
+.tabOn {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+.card form {
+  display: grid;
+  gap: 12px;
+}
+.card label {
+  display: grid;
+  gap: 6px;
+  font-size: 12px;
+  color: #c5cad4;
+}
+.card input[type="email"],
+.card input[type="password"] {
+  height: 42px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(8, 9, 14, 0.65);
+  color: #fff;
+  padding: 0 12px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+.card input:focus {
+  border-color: var(--glow);
+  box-shadow: 0 0 0 3px rgba(var(--beam), 0.2);
+}
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.check {
+  display: flex !important;
+  flex-direction: row;
+  align-items: center;
+  gap: 8px;
+  color: #c5cad4;
+}
+.forgot {
+  border: 0;
+  background: none;
+  color: #9aa3b5;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  padding: 0;
+}
+.submit {
+  height: 46px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--btn);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: filter 0.25s, transform 0.25s, background 0.35s;
+}
+.submit:hover {
+  filter: brightness(1.08);
+}
+.submit:disabled {
+  cursor: default;
+}
+.or {
+  margin: 16px 0 10px;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8b93a3;
+}
+.social {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.social button {
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: #e8eaef;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font: inherit;
+}
+.social button:hover {
+  border-color: rgba(var(--beam), 0.6);
+}
+
+@media (max-width: 860px) {
+  .page {
+    padding: 12px;
+  }
+  .scene {
+    height: calc(100svh - 24px);
+  }
+  .lamp {
+    left: 2%;
+    bottom: auto;
+    top: 2%;
+    height: 44%;
+  }
+  .card {
+    right: 16px;
+    left: 16px;
+    width: auto;
+    top: auto;
+    bottom: 16px;
+    transform: translateY(24px);
+  }
+  .on .card {
+    transform: none;
+  }
+  .hint {
+    left: 50%;
+    top: 58%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .on .beam {
+    animation: none;
+  }
+  .beam,
+  .card,
+  .submit {
+    transition: none;
+  }
+}
